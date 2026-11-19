@@ -1,0 +1,18 @@
+{
+  "selection_seed": 20261114,
+  "tasks_sha256": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+  "max_valid_per_repo": 2,
+  "previous_panel": [
+    "fastapi_11194", "fastapi_12942", "fastapi_14301", "fastapi_14372",
+    "fastapi_14430", "fastapi_14482", "fastapi_14485", "fastapi_14583",
+    "fastapi_15030", "fastapi_15800", "httpx_3672", "requests_6644",
+    "requests_7315", "requests_7433", "rich_2943", "rich_3052", "rich_3061",
+    "rich_3468", "rich_3471", "rich_3676", "rich_3882", "rich_3905",
+    "rich_3944", "rich_4079"
+  ],
+  "candidate_ids": [
+    "rich_3930", "fastapi_14297", "requests_7502", "rich_3942", "fastapi_11355",
+    "requests_7328", "rich_4077", "fastapi_14361", "requests_6757", "rich_3480",
+    "fastapi_14306", "requests_7309", "rich_3935", "fastapi_15661", "requests_6629"
+  ]
+}

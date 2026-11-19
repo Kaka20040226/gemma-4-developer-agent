@@ -1,0 +1,36 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+.kaggle/
+access_token
+*_token
+*.pem
+*.key
+cookies*.txt
+
+# Kaggle competition inputs and generated artifacts
+input/
+models/
+oof/
+submissions/
+logs/
+remote_outputs/
+kaggle_datasets/
+kaggle_kernels/
+
+# Generated notebooks embed agent bundles and evaluator source
+notebooks/*.ipynb
+
+# Python and notebook noise
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+myenv/
+.DS_Store
+*.egg-info/
+build/
+dist/
