@@ -11,10 +11,13 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--v4', action='store_true', help='Build the v3/v4 comparison on the frozen November 11 panel')
 parser.add_argument('--v5', action='store_true', help='Build the v4/v5 output-cap comparison on the November 14 panel')
 parser.add_argument('--v6', action='store_true', help='Build the v4/v6 tool-call comparison on the November 14 panel')
+parser.add_argument('--v7', action='store_true', help='Build the v6/v7 timeout comparison on the November 20 panel')
 args = parser.parse_args()
-if sum((args.v4, args.v5, args.v6)) > 1:
+if sum((args.v4, args.v5, args.v6, args.v7)) > 1:
     parser.error('Choose one comparison')
-if args.v6:
+if args.v7:
+    control, candidate, date = 'v6', 'v7', '20261120'
+elif args.v6:
     control, candidate, date = 'v4', 'v6', '20261117'
 elif args.v5:
     control, candidate, date = 'v4', 'v5', '20261114'

@@ -42,7 +42,8 @@ def run_sync(coroutine):
 def trace_diagnostics(path):
     if not path.is_file():
         return {'trace_present': False, 'max_completion_tokens': None,
-                'output_limit_nudges': None, 'tool_marker_nudges': None}
+                'output_limit_nudges': None, 'tool_marker_nudges': None,
+                'submit_patch_calls': None, 'llm_calls': None}
     steps = json.loads(path.read_text())['steps']
     nudges = [
         step.get('message', '') for step in steps
@@ -50,6 +51,10 @@ def trace_diagnostics(path):
     ]
     return {
         'trace_present': True,
+        'submit_patch_calls': sum(
+            call.get('function_name') == 'submit_patch'
+            for step in steps for call in step.get('tool_calls', [])),
+        'llm_calls': sum(step.get('llm_call_count') or 0 for step in steps),
         'max_completion_tokens': max(
             ((step.get('metrics') or {}).get('completion_tokens') or 0 for step in steps),
             default=0,
