@@ -8,7 +8,7 @@ from validate_submission import validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = tuple(f"v{number}" for number in range(1, 9)) + ("starter_v1",)
+VERSIONS = tuple(f"v{number}" for number in range(1, 10)) + ("starter_v1",)
 NOISE = {".DS_Store", "__pycache__", ".ipynb_checkpoints"}
 
 
