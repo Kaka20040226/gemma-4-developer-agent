@@ -4,7 +4,11 @@ Prepared December 1, 2026 (Asia/Shanghai).
 
 ## Starting point and public evidence
 
-The detailed Kaggle API now confirms v8 submission `58654221` completed with public score **0.15** and no error description. The runtime repair completed a full scoring run, but did not improve the public score. The account's 0.18 submission has no hash mapping to a local bundle and is not relabeled as v8.
+The detailed Kaggle API now confirms v8 submission `58654221` completed with public score **0.15** and no error description. The runtime repair completed a full scoring run, but did not improve the public score. The account's 0.18 submission is not relabeled as v8.
+
+The November 24 submission `58814371` scored **0.12**. Its recovered original file is binary-identical to the November 21 v8 ZIP (SHA-256 `30d85dad83566d5f707cc5b10e904d575fd859cadfdbbd6ccf45e4a3715ec577`). This is direct evidence of differing scores for the same archive, not evidence identifying whether sampling, hardware or grader changes caused the difference. Single public-score draws must not be presented as an isolated causal improvement.
+
+On December 1, the original file for the account's best submission `58414795` was recovered through the official submission-download API. Its four member contents exactly match the downloaded Three Tweaks notebook's FILES mapping, including issue pinning, but with a different prompt/tool set and 8-minute/80-turn budgets. The recovered archive SHA-256 is `b6caa165af5c684dbcc8a04af09c3b3c2519e7d00833874dff9b5781cf7ed951`; it is retained locally without modification under ignored submissions. This establishes a real 0.18 run for that exact source in this account, not independent evidence for pinning or a 0.22 reproduction.
 
 The public [Three Tweaks notebook](https://www.kaggle.com/code/bliverrigpdoge/lb-0-22-3-tweaks-40-tool-calls-no-training) appends `{problem_description}` to its system instruction. It simultaneously changes call budget and final-response behavior; the downloaded source has no scored-version binding. Its 0.22 title is not evidence of an isolated pinning gain. [Repair Lab](https://www.kaggle.com/code/denpugovkin/gemma-4-repair-lab-compare-before-you-submit) separately labels its retained scored release and current unscored experiment; they must not be conflated.
 

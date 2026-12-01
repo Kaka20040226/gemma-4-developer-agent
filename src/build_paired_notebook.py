@@ -14,10 +14,13 @@ parser.add_argument('--v6', action='store_true', help='Build the v4/v6 tool-call
 parser.add_argument('--v7', action='store_true', help='Build the v6/v7 timeout comparison on the November 20 panel')
 parser.add_argument('--v8', action='store_true', help='Build the v6/v8 runtime regression on the inspected November 20 panel')
 parser.add_argument('--v9', action='store_true', help='Build the v8/v9 issue-pinning comparison on a fresh December 1 panel')
+parser.add_argument('--v10', action='store_true', help='Build the v8/v10 command-only comparison on a separate December 1 panel')
 args = parser.parse_args()
-if sum((args.v4, args.v5, args.v6, args.v7, args.v8, args.v9)) > 1:
+if sum((args.v4, args.v5, args.v6, args.v7, args.v8, args.v9, args.v10)) > 1:
     parser.error('Choose one comparison')
-if args.v9:
+if args.v10:
+    control, candidate, date = 'v8', 'v10', '20261201'
+elif args.v9:
     control, candidate, date = 'v8', 'v9', '20261201'
 elif args.v8:
     control, candidate, date = 'v6', 'v8', '20261121'
