@@ -42,14 +42,28 @@ def run_sync(coroutine):
 def trace_diagnostics(path):
     if not path.is_file():
         return {'trace_present': False, 'max_completion_tokens': None,
-                'output_limit_nudges': None, 'tool_marker_nudges': None}
+                'output_limit_nudges': None, 'tool_marker_nudges': None,
+                'submit_patch_calls': None, 'llm_calls': None,
+                'max_prompt_tokens': None, 'repeated_read_file_calls': None}
     steps = json.loads(path.read_text())['steps']
+    reads = [json.dumps(call.get('arguments'), sort_keys=True)
+             for step in steps for call in step.get('tool_calls', [])
+             if call.get('function_name') == 'read_file']
     nudges = [
         step.get('message', '') for step in steps
         if (step.get('extra') or {}).get('event_type') == 'continuation_nudge'
     ]
     return {
         'trace_present': True,
+        'repeated_read_file_calls': len(reads) - len(set(reads)),
+        'max_prompt_tokens': max(
+            ((step.get('metrics') or {}).get('prompt_tokens') or 0 for step in steps),
+            default=0,
+        ),
+        'submit_patch_calls': sum(
+            call.get('function_name') == 'submit_patch'
+            for step in steps for call in step.get('tool_calls', [])),
+        'llm_calls': sum(step.get('llm_call_count') or 0 for step in steps),
         'max_completion_tokens': max(
             ((step.get('metrics') or {}).get('completion_tokens') or 0 for step in steps),
             default=0,

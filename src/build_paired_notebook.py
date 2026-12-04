@@ -11,10 +11,22 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--v4', action='store_true', help='Build the v3/v4 comparison on the frozen November 11 panel')
 parser.add_argument('--v5', action='store_true', help='Build the v4/v5 output-cap comparison on the November 14 panel')
 parser.add_argument('--v6', action='store_true', help='Build the v4/v6 tool-call comparison on the November 14 panel')
+parser.add_argument('--v7', action='store_true', help='Build the v6/v7 timeout comparison on the November 20 panel')
+parser.add_argument('--v8', action='store_true', help='Build the v6/v8 runtime regression on the inspected November 20 panel')
+parser.add_argument('--v9', action='store_true', help='Build the v8/v9 issue-pinning comparison on a fresh December 1 panel')
+parser.add_argument('--v10', action='store_true', help='Build the v8/v10 command-only comparison on a separate December 1 panel')
 args = parser.parse_args()
-if sum((args.v4, args.v5, args.v6)) > 1:
+if sum((args.v4, args.v5, args.v6, args.v7, args.v8, args.v9, args.v10)) > 1:
     parser.error('Choose one comparison')
-if args.v6:
+if args.v10:
+    control, candidate, date = 'v8', 'v10', '20261201'
+elif args.v9:
+    control, candidate, date = 'v8', 'v9', '20261201'
+elif args.v8:
+    control, candidate, date = 'v6', 'v8', '20261121'
+elif args.v7:
+    control, candidate, date = 'v6', 'v7', '20261120'
+elif args.v6:
     control, candidate, date = 'v4', 'v6', '20261117'
 elif args.v5:
     control, candidate, date = 'v4', 'v5', '20261114'
@@ -23,7 +35,8 @@ elif args.v4:
 else:
     control, candidate, date = 'v2', 'v3', '20261110'
 run_id = f'{candidate}-paired-{date}'
-panel_file = 'v5_panel_20261114.json' if args.v6 else f'{candidate}_panel_{date}.json'
+panel_file = ('v7_panel_20261120.json' if args.v8 else
+              'v5_panel_20261114.json' if args.v6 else f'{candidate}_panel_{date}.json')
 panel = None if candidate == 'v3' else json.loads((ROOT / 'experiments' / panel_file).read_text())
 bundles = {}
 for arm in (control, candidate):
