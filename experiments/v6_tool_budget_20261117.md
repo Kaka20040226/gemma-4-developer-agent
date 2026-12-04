@@ -28,3 +28,7 @@ Four of twelve audited tasks qualified, two Rich and two FastAPI. All audited Re
 On one FastAPI task, v6 used 39 calls instead of 28 and still failed with inconsistent exception construction across call sites. Another v6 trace recorded 54 unique submit_patch calls and exhausted the 80-turn limit. Two Rich runs in v6 reached the time cap before 28 calls. No output-limit nudges were recorded, and the maximum completion was 4130 tokens across both arms. These observations prioritize checking imports and call-site compatibility on the final patch, and reducing repeated submit calls. They provide no demonstrated benefit for raising either cap on these tasks. Any follow-up should use a fresh panel because these traces have been inspected.
 
 Private artifacts are under `remote_outputs/v6-paired-20261117/attempt1/v6_paired_eval/`. Metrics SHA-256: `262791f14c3cebf19247ace707a9e34fb4f4382240f639453a1af4cd8a8dcda6`.
+
+## Leaderboard update — December 4, 2026
+
+The detailed API confirms submission `58505759` exceeded the allowed notebook runtime; both public and private scores remain empty despite status `COMPLETE`. v4 submission `58221616` has public score 0.15 and private score 0.12. Submission `58414795` has public score 0.18 and private score 0.17; its recovered ZIP matches the public Three Tweaks source, not local v6. See the [dated leaderboard snapshot](../docs/leaderboard_results.md).
