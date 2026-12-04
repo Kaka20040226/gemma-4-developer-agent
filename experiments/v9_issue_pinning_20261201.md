@@ -34,4 +34,8 @@ Private run: `kuangzhengyi/gemma-v8-v9-issue-pinning-20261201/1`.
 - Notebook SHA-256: `aea135654f70ca6333166d9bc10969dbecddbe8c9284d282beca5696beb5bb98`.
 - GPU allowance: 30 hours; used 0, reserved 0, remaining 30 at launch; reset December 5 at 00:00 UTC.
 
-Results and a new formal submission are pending. No v9 competition submission has been sent.
+## Completed comparison — collected December 4, 2026
+
+The existing private kernel completed in 3474.00 seconds. Its final summary and eight per-arm metric rows agree: v8 and v9 each resolved **2/4**, with zero paired wins or losses. Mean active agent time was 266.42 seconds for v8 and 236.85 seconds for v9 (11.1% lower). Both arms reached the session limit on the same two failed tasks.
+
+Issue pinning did not improve resolution on this four-task, one-seed development panel. The time reduction is not a leaderboard result. No v9 competition submission has been sent. Released public/private scores for previously submitted bundles are recorded separately in the [leaderboard snapshot](../docs/leaderboard_results.md).

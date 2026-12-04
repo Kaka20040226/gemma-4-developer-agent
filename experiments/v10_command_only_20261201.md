@@ -23,4 +23,8 @@ The v9 and v10 raw resolution totals are not directly ranked against each other 
 - Notebook SHA-256: `fb3eb139aba963c6f0533f565d3643b5d755d1f6b5fba1f5e4118dc7e49f855a`.
 - GPU at launch: 30 hours allowed, 0.9074967 used, 0 reserved, 29.0925033 remaining; reset December 5 at 00:00 UTC.
 
-Results and any new scoring submission are pending. No v10 competition submission has been sent.
+## Completed comparison — collected December 4, 2026
+
+The existing private kernel completed in 2138.21 seconds. Its final summary and eight per-arm metric rows agree: v8 and v10 each resolved **3/4**, with zero paired wins or losses. Mean active agent time was 212.75 seconds for v8 and 180.51 seconds for v10 (15.2% lower). Both arms exhausted the 40-turn budget on the same failed task.
+
+The simpler interface did not improve resolution on this four-task, one-seed development panel. This panel differs from v9's and does not rank v10 against v9. No v10 competition submission has been sent, and the time reduction is not a leaderboard gain. See the separate [leaderboard snapshot](../docs/leaderboard_results.md) for actual submission scores.
